@@ -1,7 +1,7 @@
 Prestashop Compatibility
 =======================
-Prestashop [8.x.x] - Plugin v3.0.0
-If you're using Prestashop version 8.x.x, you should install Conekta Plugin version 3.0.0.
+Prestashop [8.x.x] - Plugin v3.0.1
+If you're using Prestashop version 8.x.x, you should install Conekta Plugin version 3.0.1.
 
 Prestashop [7.x.x] - Plugin v2.x.x
 If you're using Prestashop version 7.x.x, you should install Conekta Plugin version 2.x.x.

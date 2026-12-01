@@ -1,3 +1,7 @@
+## [v3.0.1] - 2026-12-01
+[Full Changelog](https://github.com/conekta/conekta_prestashop/compare/3.0.0...3.0.1)
+ - Validate webhook events against the Conekta API before updating orders [#126](https://github.com/conekta/conekta_prestashop/pull/126)
+ - Escape SQL query parameters [#126](https://github.com/conekta/conekta_prestashop/pull/126)
 ## [v2.3.8] - 2024-10-24
 [Full Changelog](https://github.com/conekta/conekta_prestashop/compare/2.3.7...2.3.8)
  - supports oxxo type

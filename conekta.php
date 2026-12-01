@@ -183,7 +183,7 @@ class Conekta extends PaymentModule
     {
         $this->name = 'conekta';
         $this->tab = 'payments_gateways';
-        $this->version = '3.0';
+        $this->version = '3.0.1';
         $this->ps_versions_compliancy = [
             'min' => '8.0',
             'max' => _PS_VERSION_,

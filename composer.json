@@ -19,7 +19,7 @@
     "prepend-autoloader": false
   },
   "type": "prestashop-module",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "autoload": {
     "psr-4": {"Conekta\\Payments\\": "src/"}
   }
