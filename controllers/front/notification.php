@@ -251,7 +251,7 @@ class ConektaNotificationModuleFrontController extends ModuleFrontController
         return $this->accepted('Plan eliminado con éxito');
     }
 
-    private function getApiPlanInstance(): PlansApi
+    protected function getApiPlanInstance(): PlansApi
     {
         $config = ConektaConfiguration::getDefaultConfiguration()->setAccessToken($this->module->getConektaApiKey());
 
@@ -271,7 +271,7 @@ class ConektaNotificationModuleFrontController extends ModuleFrontController
     /**
      * @throws Exception
      */
-    private function getJsonData()
+    protected function getJsonData()
     {
         $body = Tools::file_get_contents('php://input');
         //$this->authenticateEvent($body, filter_input(INPUT_SERVER, 'HTTP_DIGEST'));
