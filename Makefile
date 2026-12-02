@@ -19,6 +19,8 @@ $(FOLDER_NAME):
 	rm -f $@/composer.lock  # Elimina el archivo composer.lock si existe
 	rm -f $@/.gitignore  # Elimina el archivo .gitignore si existe
 	rm -f $@/.DS_Store  # Elimina el archivo .DS_Store si existe
+	rm -rf $@/tests
+	rm -f $@/phpunit.xml.dist
 
 # Clean para eliminar el ZIP y la carpeta temporal
 clean:
