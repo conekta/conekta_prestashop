@@ -26,7 +26,7 @@ abstract class Conekta
 
     public static $apiBase = 'https://api.conekta.io';
 
-    public static $apiVersion = '2.0.0';
+    public static $apiVersion = '2.3.0';
 
     public static $locale = 'es';
 

@@ -62,7 +62,7 @@ class Customer extends ConektaResource
             parent::loadFromArray($values);
         }
 
-        if (Conekta::$apiVersion == '2.0.0') {
+        if (version_compare(Conekta::$apiVersion, '2.0.0', '>=')) {
             $submodels = [
         'payment_sources', 'shipping_contacts',
       ];
@@ -141,7 +141,7 @@ class Customer extends ConektaResource
 
     public function deletePaymentSourceById($paymentSourceId)
     {
-        if (Conekta::$apiVersion == '2.0.0') {
+        if (version_compare(Conekta::$apiVersion, '2.0.0', '>=')) {
             $currentCustomer = $this;
             $paymentSources = $currentCustomer->payment_sources;
             $index = 0;
