@@ -58,7 +58,7 @@ abstract class ConektaResource extends ConektaObject
 
     protected static function _scpWhere($class, $params)
     {
-        if (Conekta::$apiVersion == '2.0.0') {
+        if (version_compare(Conekta::$apiVersion, '2.0.0', '>=')) {
             $path = explode('\\', $class);
             $instance = new ConektaList(array_pop($path));
         } else {
@@ -113,7 +113,7 @@ abstract class ConektaResource extends ConektaObject
                 Lang::translate('error.resource.id_purchaser', Conekta::$locale)
             );
 
-            if (Conekta::$apiVersion == '2.0.0') {
+            if (version_compare(Conekta::$apiVersion, '2.0.0', '>=')) {
                 $handler = new Handler();
                 $handler = $error;
 
@@ -168,7 +168,7 @@ abstract class ConektaResource extends ConektaObject
       strpos($member, 'cards') !== false ||
       strpos($member, 'payout_methods') !== false) {
             if (empty($this->$member)) {
-                if (Conekta::$apiVersion == '2.0.0') {
+                if (version_compare(Conekta::$apiVersion, '2.0.0', '>=')) {
                     $this->$member = new ConektaList($member);
                 } else {
                     $this->$member = new ConektaObject();

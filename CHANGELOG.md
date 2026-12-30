@@ -1,3 +1,6 @@
+## [v3.1.0] - 2026-12-30
+[Full Changelog](https://github.com/conekta/conekta_prestashop/compare/3.0.1...3.1.0)
+ - Uses conekta-php v9 and Conekta API 2.3.0 [#127](https://github.com/conekta/conekta_prestashop/pull/127)
 ## [v3.0.1] - 2026-12-01
 [Full Changelog](https://github.com/conekta/conekta_prestashop/compare/3.0.0...3.0.1)
  - Validate webhook events against the Conekta API before updating orders [#126](https://github.com/conekta/conekta_prestashop/pull/126)

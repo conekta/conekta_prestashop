@@ -26,7 +26,7 @@ require_once __DIR__ . '/model/Database.php';
 use Conekta\Api\CustomersApi;
 use Conekta\ApiException;
 use Conekta\Model\OrderRequest;
-use Conekta\Model\OrderUpdateRequest;
+use Conekta\Model\OrderUpdate;
 use Conekta\Payments\UseCases\CreateWebhook;
 use Conekta\Payments\UseCases\ValidateAdminForm;
 use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
@@ -183,7 +183,7 @@ class Conekta extends PaymentModule
     {
         $this->name = 'conekta';
         $this->tab = 'payments_gateways';
-        $this->version = '3.0.1';
+        $this->version = '3.1.0';
         $this->ps_versions_compliancy = [
             'min' => '8.0',
             'max' => _PS_VERSION_,
@@ -810,7 +810,7 @@ class Conekta extends PaymentModule
                     );
                 } elseif (empty($order->getPaymentStatus()) || $order->getPaymentStatus() != 'paid') {
                     unset($order_details['customer_info']);
-                    $this->getApiOrderInstance()->updateOrder($order->getId(), new OrderUpdateRequest($order_details),$iso_code);
+                    $this->getApiOrderInstance()->updateOrder($order->getId(), new OrderUpdate($order_details),$iso_code);
                 } else {
                     $order = $this->getApiOrderInstance()->createOrder(new OrderRequest($order_details),$iso_code);
                     Database::updateConektaOrder(
@@ -1685,7 +1685,7 @@ class Conekta extends PaymentModule
                 }
             }*/
 
-            foreach ($order->getCharges()->getData() as $charge_response) {
+            foreach (($order->getCharges() ? $order->getCharges()->getData() : []) as $charge_response) {
                 if ($charge_response->getId() !== null && $charge_response->getPaymentMethod()->getType()=='cash') {
                     $reference = $charge_response->getPaymentMethod()->getReference();
                     Database::insertOxxoPayment(

@@ -187,4 +187,51 @@ class NotificationOrderEventsTest extends WebhookTestCase
         $this->assertTrue($response['success']);
         $this->assertSame((int) Configuration::get('waiting_cash_payment'), $this->orderState());
     }
+
+    public function testPaidEventAcceptsApiVersion230NullFields(): void
+    {
+        $this->apiReturns($this->conektaOrder($this->apiVersion230NullFields()));
+
+        $response = $this->send($this->event('order.paid', self::CONEKTA_ORDER_ID));
+
+        $this->assertTrue($response['success']);
+        $this->assertSame((int) Configuration::get('PS_OS_PAYMENT'), $this->orderState());
+        $this->assertSame('paid', $this->transactionStatus());
+    }
+
+    public function testPendingPaymentWithNullChargesDefaultsToCashState(): void
+    {
+        $this->apiReturns($this->conektaOrder(['payment_status' => 'pending_payment'] + $this->apiVersion230NullFields()));
+
+        $response = $this->send($this->event('order.pending_payment', self::CONEKTA_ORDER_ID));
+
+        $this->assertTrue($response['success']);
+        $this->assertSame((int) Configuration::get('waiting_cash_payment'), $this->orderState());
+    }
+
+    public function testCanceledEventAcceptsApiVersion230NullFields(): void
+    {
+        $this->apiReturns($this->conektaOrder(['payment_status' => 'canceled'] + $this->apiVersion230NullFields()));
+
+        $response = $this->send($this->event('order.canceled', self::CONEKTA_ORDER_ID));
+
+        $this->assertTrue($response['success']);
+        $this->assertSame(ConektaNotificationModuleFrontController::ORDER_CANCELED, $this->orderState());
+    }
+
+    private function apiVersion230NullFields(): array
+    {
+        return [
+            'charges' => null,
+            'discount_lines' => null,
+            'shipping_lines' => null,
+            'tax_lines' => null,
+            'shipping_contact' => null,
+            'checkout' => null,
+            'next_action' => null,
+            'external_reference' => null,
+            'is_refundable' => false,
+            'processing_mode' => null,
+        ];
+    }
 }
